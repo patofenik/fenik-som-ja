@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ff">
+  <title>Moja stránka</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #24213b;
+      background: #f5f3ff;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(196, 181, 253, 0.4), transparent 34rem),
+        radial-gradient(ellipse at 90% 85%, rgba(251, 207, 232, 0.45), transparent 30rem),
+        #f8f7fc;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 52px 0 36px;
+    }
+
+    .intro {
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 7px 13px;
+      border: 1px solid #e6ddff;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      color: #7054c8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0;
+      color: #292443;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: -0.055em;
+      line-height: 1.08;
+    }
+
+    .intro p {
+      max-width: 570px;
+      margin: 16px auto 0;
+      color: #716d83;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .window-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .window {
+      position: relative;
+      min-height: 200px;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid rgba(226, 222, 239, 0.9);
+      border-radius: 20px;
+      background: var(--tint);
+      box-shadow: 0 12px 30px rgba(52, 42, 91, 0.07);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .window::after {
+      position: absolute;
+      right: -32px;
+      bottom: -48px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .window:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(52, 42, 91, 0.13);
+    }
+
+    .window h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      color: #302b4b;
+      font-size: 1.16rem;
+    }
+
+    .window p {
+      position: relative;
+      z-index: 1;
+      max-width: 27rem;
+      margin: 0;
+      color: #777387;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .about {
+      --accent: #7256d8;
+      --tint: #cbbdff;
+    }
+
+    .hobbies {
+      --accent: #e477a9;
+      --tint: #ffb8d5;
+    }
+
+    .school {
+      --accent: #389b88;
+      --tint: #9de5d5;
+    }
+
+    .dreams {
+      --accent: #dc9851;
+      --tint: #ffd08a;
+    }
+
+    .inspiration {
+      --accent: #5883d6;
+      --tint: #a9ccff;
+    }
+
+    .contact {
+      --accent: #aa69c3;
+      --tint: #e3b2f3;
+    }
+
+    footer {
+      padding-top: 28px;
+      color: #918ca2;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .page {
+        padding-top: 38px;
+      }
+
+      .window-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 28px, 420px);
+        padding-top: 32px;
+      }
+
+      .intro {
+        margin-bottom: 26px;
+      }
+
+      .intro p {
+        font-size: 0.98rem;
+      }
+
+      .window-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .window {
+        min-height: 175px;
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <span class="eyebrow">VITAJ NA MOJEJ STRÁNKE</span>
+      <h1>Moja stránka</h1>
+      <p>Malé miesto, kde nájdeš niečo o mne, mojich záľubách a veciach, ktoré ma inšpirujú.</p>
+    </header>
+
+    <section class="window-grid" aria-label="Informácie o mne">
+      <article class="window about"></article>
+      <article class="window hobbies"></article>
+      <article class="window school"></article>
+      <article class="window dreams"></article>
+      <article class="window inspiration"></article>
+      <article class="window contact"></article>
+    </section>
+
+    <footer>Vytvorené s radosťou · Moja stránka</footer>
+  </main>
+</body>
+</html>
